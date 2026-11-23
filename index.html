@@ -12,11 +12,30 @@
         /* Colors */
         :root { --primary-blue: #0a2540; --secondary-blue: #0070f3; --light-gray: #e6ebf1; --white: #ffffff; --accent: #ff6b6b; }
         
-        /* Navigation */
-        header { background-color: var(--primary-blue); color: var(--white); padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
-        .logo { font-size: 1.8rem; font-weight: bold; letter-spacing: 1px; color: var(--white); text-decoration: none; }
-        nav a { color: var(--white); text-decoration: none; margin-left: 20px; font-weight: 500; }
-        nav a:hover { color: var(--secondary-blue); }
+       /* Navigation */
+        header {
+    background-color: #f1f5f9;
+    color: var(--primary-blue);
+    padding: 5px 4% 5px 1.5%; /* Top-Bottom 5px, Right 4%, Left sirf 1.5% */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #cbd5e1;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.logo-img {
+    height: 70px;              /* 55px se badhakar 70px */
+    width: auto;
+    display: block;
+    mix-blend-mode: multiply;  /* White background ko grey mein gayab kar dega */
+}
+.logo { font-size: 1.8rem; font-weight: bold; letter-spacing: 1px; color: var(--primary-blue); text-decoration: none; }
+nav a { color: #1e293b; text-decoration: none; margin-left: 20px; font-weight: 600; }
+nav a:hover { color: var(--secondary-blue); }
         
        
         /* Main Sections */
@@ -166,10 +185,20 @@
         padding: 30px;
         box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
     }
-    .brand-logo { display: flex; align-items: center; gap: 8px; margin-bottom: 25px; font-size: 22px; font-weight: 700; }
-    .brand-logo svg { width: 28px; height: 28px; }
-    .text-wealth { color: #f8fafc; }
-    .text-vridhi { color: #34d399; }
+    .brand-logo {
+        display: inline-flex;
+        align-items: center;
+        background-color: #f8fafc;
+        padding: 2px 10px;
+        border-radius: 10px;
+        margin-bottom: 22px;
+    }
+    .calc-logo-img {
+        height: 45px;
+        width: auto;
+        display: block;
+        mix-blend-mode: multiply;
+    }
     .calc-header h2 { margin: 0 0 20px 0; font-size: 24px; color: #fff; }
     .tabs { display: flex; gap: 0; margin-bottom: 30px; background: #0f172a; border-radius: 8px; overflow: hidden; width: fit-content; }
     .tab-btn { background: transparent; border: 1px solid #334155; color: #94a3b8; padding: 12px 40px; font-size: 16px; cursor: pointer; font-family: inherit; font-weight: 600; transition: 0.3s; }
@@ -192,7 +221,22 @@
     .dot.invested { background-color: #3b82f6; } 
     .dot.gained { background-color: #34d399; } 
     .dot.total { background-color: #8b5cf6; } 
-    @media (max-width: 768px) { .calc-body { flex-direction: column; } .calculator-container { padding: 20px; margin: 20px 10px; } .breakdown-horizontal { flex-direction: column; gap: 15px;} }
+    @media (max-width: 768px) {
+    .calc-body { flex-direction: column; }
+    .calculator-container { padding: 20px; margin: 20px 0; }
+    .tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* Phone par 2 upar, 2 neeche clean box ban jayenge */
+        width: 100%;
+    }
+    .tab-btn {
+        padding: 12px 10px;
+        font-size: 14px;
+        text-align: center;
+    }
+    .input-section, .result-section { min-width: 100%; }
+    .breakdown-horizontal { flex-direction: column; gap: 15px; }
+}
 </style>
 </head>
 <body>
@@ -200,19 +244,9 @@
     <!-- Header -->
     <header>
         <a href="#" class="logo" style="display: flex; align-items: center; gap: 8px; text-decoration: none;">
-    <!-- Graph Icon -->
-    <svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width: 30px; height: 30px;">
-        <path d="M3 3v18h18"/><path d="M18 9l-5 5-4-4-5 5"/>
-        <circle cx="18" cy="9" r="2" fill="#34d399" stroke="none"/>
-        <circle cx="13" cy="14" r="2" fill="#34d399" stroke="none"/>
-        <circle cx="9" cy="10" r="2" fill="#34d399" stroke="none"/>
-    </svg>
-    <!-- Dual Color Text -->
-    <div style="display: flex; font-weight: bold;">
-        <span style="color: #ffffff;">WEALTH</span>
-        <span style="color: #34d399;">VRIDHI</span>
-    </div>
+    <img src="logo1.jpg" alt="WealthVridhi Logo" class="logo-img">
 </a>
+    
      <nav style="display: flex; align-items: center; flex-wrap: wrap;">
     <a href="#about">About</a>
     <a href="#services">Services</a>
@@ -469,10 +503,10 @@
                 <h3 style="font-size: 18px; font-weight: bold; color: #1e293b; margin-bottom: 10px;">Fixed Deposit</h3>
                 <div style="display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-bottom: 12px;">
                     <span style="background: #e0f2fe; color: #0369a1; font-size: 11px; padding: 3px 8px; border-radius: 20px; font-weight: 600;">SBI, HDFC & Corporates</span>
-                    <span style="background: #e0f2fe; color: #0369a1; font-size: 11px; padding: 3px 8px; border-radius: 20px; font-weight: 600;">100% Safe</span>
+                    <span style="background: #e0f2fe; color: #0369a1; font-size: 11px; padding: 3px 8px; border-radius: 20px; font-weight: 600;">Low Risk Stability</span>
                 </div>
-                <p style="font-size: 13px; color: #475569; margin: 0; line-height: 1.5;">Secure your capital with guaranteed and risk-free returns across top-tier banking and corporate fixed deposit schemes.</p>
-            </div>
+                <p style="font-size: 13px; color: #475569; margin: 0; line-height: 1.5;">Grow your capital with stable and predictable returns across top-tier banking and high-rated corporate fixed deposit schemes.</p>            
+              </div>
 
             <!-- Card 3: Child Future Savings -->
             <div style="background: #ffffff; border-radius: 12px; padding: 24px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; display: flex; flex-direction: column; align-items: center; text-align: center;">
@@ -544,8 +578,7 @@
     </div>
 </section>
 
-<!-- ========================================== -->
-<!-- ========================================== -->
+
 <!-- ========================================== -->
 <!-- === CALCULATOR SECTION (ORIGINAL THEME + SWP) === -->
 <!-- ========================================== -->
@@ -553,15 +586,7 @@
 <section id="calculator">
     <div class="calculator-container">
         <div class="brand-logo">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 3v18h18"/><path d="M18 9l-5 5-4-4-5 5"/>
-                <circle cx="18" cy="9" r="2" fill="#34d399" stroke="none"/>
-                <circle cx="13" cy="14" r="2" fill="#34d399" stroke="none"/>
-                <circle cx="9" cy="10" r="2" fill="#34d399" stroke="none"/>
-            </svg>
-            <div>
-                <span class="text-wealth">WEALTH</span><span class="text-vridhi">VRIDHI</span>
-            </div>
+    <img src="logo1.jpg" alt="WealthVridhi Logo" class="calc-logo-img">
         </div>
 
         <div class="calc-header">
