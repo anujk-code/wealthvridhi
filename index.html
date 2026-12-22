@@ -2473,5 +2473,239 @@ nav a:hover { color: var(--secondary-blue); }
   })();
 </script>
 
+<!-- ===== WealthVridhi Launch Countdown Popup (Start) ===== -->
+<style>
+  #wv-launch-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: radial-gradient(circle at top right, #123c33 0%, #071b1a 55%, #040d12 100%);
+    color: #f8fafc;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    overflow-y: auto;
+    box-sizing: border-box;
+  }
+  #wv-launch-overlay * {
+    box-sizing: border-box;
+  }
+  .wv-launch-card {
+    width: 100%;
+    max-width: 520px;
+    padding: 36px 26px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  }
+  .wv-launch-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 16px;
+    padding: 0;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #10b981, #059669);
+    box-shadow: 0 10px 26px rgba(16, 185, 129, 0.35);
+  }
+  .wv-launch-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    margin: 0 0 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #6ee7b7;
+    background: rgba(16, 185, 129, 0.15);
+    border: 1px solid rgba(110, 231, 183, 0.3);
+  }
+  .wv-launch-title {
+    margin: 0 0 10px;
+    padding: 0;
+    font-size: clamp(28px, 6vw, 40px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+  }
+  .wv-launch-title span {
+    color: #34d399;
+  }
+  .wv-launch-sub {
+    margin: 0 0 26px;
+    padding: 0;
+    font-size: 15px;
+    line-height: 1.55;
+    color: #cbd5e1;
+  }
+  .wv-launch-timer {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 0 0 28px;
+    padding: 0;
+  }
+  .wv-launch-box {
+    margin: 0;
+    padding: 14px 6px;
+    border-radius: 14px;
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .wv-launch-num {
+    font-size: clamp(22px, 5.5vw, 30px);
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+  .wv-launch-label {
+    margin: 4px 0 0;
+    padding: 0;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #94a3b8;
+  }
+  .wv-launch-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    margin: 0;
+    padding: 14px 20px;
+    border-radius: 12px;
+    background: #25d366;
+    color: #052e16 !important;
+    text-decoration: none !important;
+    font-size: 15px;
+    font-weight: 700;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+  .wv-launch-btn:hover {
+    opacity: 0.94;
+    transform: translateY(-1px);
+  }
+  .wv-launch-meta {
+    margin: 22px 0 0;
+    padding: 16px 0 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 13px;
+    color: #e2e8f0;
+    line-height: 1.5;
+  }
+  .wv-launch-note {
+    margin: 6px 0 0;
+    padding: 0;
+    font-size: 11px;
+    color: #94a3b8;
+    line-height: 1.4;
+  }
+</style>
+
+<div id="wv-launch-overlay" role="dialog" aria-modal="true" aria-labelledby="wv-launch-heading" style="display:none;">
+  <div class="wv-launch-card">
+    <div class="wv-launch-icon" aria-hidden="true">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 17l6-6 4 4 8-8"></path>
+        <path d="M14 7h7v7"></path>
+      </svg>
+    </div>
+    <div class="wv-launch-badge">Launching Soon &bull; 25 Dec 2026</div>
+    <h1 class="wv-launch-title" id="wv-launch-heading">Wealth<span>Vridhi</span></h1>
+    <p class="wv-launch-sub">
+      Mutual Funds, SIP, Fixed Deposits &amp; Insurance &mdash; thoughtfully guided for your financial journey.
+    </p>
+
+    <div class="wv-launch-timer" aria-label="Launch countdown">
+      <div class="wv-launch-box">
+        <div class="wv-launch-num" id="wv-days">00</div>
+        <div class="wv-launch-label">Days</div>
+      </div>
+      <div class="wv-launch-box">
+        <div class="wv-launch-num" id="wv-hours">00</div>
+        <div class="wv-launch-label">Hours</div>
+      </div>
+      <div class="wv-launch-box">
+        <div class="wv-launch-num" id="wv-mins">00</div>
+        <div class="wv-launch-label">Mins</div>
+      </div>
+      <div class="wv-launch-box">
+        <div class="wv-launch-num" id="wv-secs">00</div>
+        <div class="wv-launch-label">Secs</div>
+      </div>
+    </div>
+
+    <a class="wv-launch-btn" href="https://wa.me/917079946867?text=Hi%20Rohit%20ji%2C%20I%20would%20like%20to%20know%20more%20about%20WealthVridhi." target="_blank" rel="noopener noreferrer">
+      Chat on WhatsApp (7079946867)
+    </a>
+
+    <div class="wv-launch-meta">
+      <strong>Rohit Lal</strong> &bull; AMFI-Registered Mutual Fund Distributor (ARN-342662)
+      <div class="wv-launch-note">
+        Mutual Fund investments are subject to market risks, read all scheme related documents carefully.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var launchTime = new Date("2026-12-25T00:00:00+05:30").getTime();
+    var params = new URLSearchParams(window.location.search);
+    var isPreview = params.get("preview") === "1";
+    var overlay = document.getElementById("wv-launch-overlay");
+    if (!overlay || isPreview || Date.now() >= launchTime) {
+      return;
+    }
+
+    var prevHtmlOverflow = document.documentElement.style.overflow;
+    var prevBodyOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+    overlay.style.display = "flex";
+
+    var dEl = document.getElementById("wv-days");
+    var hEl = document.getElementById("wv-hours");
+    var mEl = document.getElementById("wv-mins");
+    var sEl = document.getElementById("wv-secs");
+
+    function pad(n) {
+      return n < 10 ? "0" + n : String(n);
+    }
+
+    var timerId;
+    function updateCountdown() {
+      var diff = launchTime - Date.now();
+      if (diff <= 0) {
+        if (timerId) clearInterval(timerId);
+        overlay.remove();
+        document.documentElement.style.overflow = prevHtmlOverflow;
+        document.body.style.overflow = prevBodyOverflow;
+        return;
+      }
+      var totalSec = Math.floor(diff / 1000);
+      dEl.textContent = pad(Math.floor(totalSec / 86400));
+      hEl.textContent = pad(Math.floor((totalSec % 86400) / 3600));
+      mEl.textContent = pad(Math.floor((totalSec % 3600) / 60));
+      sEl.textContent = pad(totalSec % 60);
+    }
+
+    updateCountdown();
+    timerId = setInterval(updateCountdown, 1000);
+  })();
+</script>
+<!-- ===== WealthVridhi Launch Countdown Popup (End) ===== -->
 </body>
 </html>
