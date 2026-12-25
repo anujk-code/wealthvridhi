@@ -1512,6 +1512,413 @@ nav a:hover { color: var(--secondary-blue); }
     </div>
   </div>
 </section>
+<!-- ============================================================ -->
+<!-- HOW IT WORKS: CLIENT JOURNEY & PAPERLESS ONBOARDING          -->
+<!-- ============================================================ -->
+<style>
+  section#how-it-works {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 65px 20px;
+    background: linear-gradient(180deg, #f8fbff 0%, #ffffff 55%, #f1f5f9 100%);
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  section#how-it-works * {
+    box-sizing: border-box;
+  }
+
+  .hiw-container {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .hiw-header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+  .hiw-top-pill {
+    display: inline-block;
+    background: #e6ebf1;
+    color: #0a2540;
+    border: 1px solid #cbd5e1;
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .hiw-header h2 {
+    font-size: 34px;
+    color: #0a2540;
+    font-weight: 800;
+    margin: 0 0 10px 0;
+    line-height: 1.25;
+  }
+  .hiw-header p {
+    font-size: 16.5px;
+    color: #475569;
+    max-width: 650px;
+    margin: 0 auto;
+    line-height: 1.5;
+  }
+
+  /* 4-Step Grid */
+  .hiw-steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 26px;
+    margin-bottom: 44px;
+    position: relative;
+  }
+
+  .hiw-step-card {
+    text-align: center;
+    position: relative;
+    padding: 8px 6px;
+  }
+
+  /* Dashed Connector Arrow (Desktop only) */
+  .hiw-step-card:not(:last-child)::after {
+    content: '→';
+    position: absolute;
+    top: 56px;
+    right: -24px;
+    font-size: 22px;
+    font-weight: 700;
+    color: #0070f3;
+    z-index: 2;
+    background: transparent;
+  }
+  .hiw-step-card:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    top: 68px;
+    right: -12px;
+    width: 28%;
+    border-top: 2px dashed #60a5fa;
+    z-index: 1;
+  }
+
+  /* Photo Wrapper */
+  .hiw-img-wrap {
+    width: 132px;
+    height: 132px;
+    margin: 0 auto 20px auto;
+    border-radius: 50%;
+    background: #eff6ff;
+    border: 2px solid #dbeafe;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    box-shadow: 0 6px 18px rgba(10, 37, 64, 0.06);
+    transition: transform 0.25s ease;
+  }
+  .hiw-step-card:hover .hiw-img-wrap {
+    transform: translateY(-4px);
+  }
+  .hiw-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    border-radius: 50%;
+  }
+
+  .hiw-step-card h3 {
+    font-size: 18.5px;
+    color: #0a2540;
+    font-weight: 800;
+    margin: 0 0 10px 0;
+    line-height: 1.3;
+  }
+  .hiw-step-card p {
+    font-size: 14px;
+    color: #475569;
+    line-height: 1.55;
+    margin: 0 0 16px 0;
+  }
+
+  /* Small Tag Pills under each step */
+  .hiw-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .hiw-badge-blue {
+    background: #e0f2fe;
+    color: #0369a1;
+  }
+  .hiw-badge-green {
+    background: #dcfce7;
+    color: #166534;
+  }
+
+  /* Bottom Checklist Card */
+  .hiw-checklist-box {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-left: 5px solid #0070f3;
+    border-radius: 14px;
+    padding: 26px 28px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+  }
+
+  .hiw-checklist-left {
+    flex: 1.6;
+  }
+  .hiw-checklist-left h4 {
+    font-size: 20px;
+    color: #0a2540;
+    font-weight: 800;
+    margin: 0 0 16px 0;
+  }
+
+  .hiw-check-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .hiw-check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .hiw-check-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #10b981;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .hiw-check-text strong {
+    display: block;
+    font-size: 14px;
+    color: #0a2540;
+    margin-bottom: 3px;
+  }
+  .hiw-check-text span {
+    display: block;
+    font-size: 13px;
+    color: #475569;
+    line-height: 1.45;
+  }
+
+  /* Right Action Buttons */
+  .hiw-checklist-right {
+    flex: 0.9;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-left: 24px;
+    border-left: 1px solid #e2e8f0;
+    min-width: 270px;
+  }
+
+  .hiw-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 18px;
+    border-radius: 8px;
+    font-size: 14.5px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.2s ease, filter 0.2s ease;
+    text-align: center;
+  }
+  .hiw-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+  }
+  .hiw-btn-wa {
+    background: #22c55e;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(34, 197, 94, 0.28);
+  }
+  .hiw-btn-kyc {
+    background: #0f172a;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+  }
+
+  /* Tablet Responsive (2x2 Grid) */
+  @media (max-width: 992px) {
+    .hiw-steps-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 30px 24px;
+    }
+    .hiw-step-card::after,
+    .hiw-step-card::before {
+      display: none;
+    }
+    .hiw-checklist-box {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .hiw-checklist-right {
+      padding-left: 0;
+      padding-top: 20px;
+      border-left: none;
+      border-top: 1px solid #e2e8f0;
+      flex-direction: row;
+      min-width: 100%;
+    }
+    .hiw-btn {
+      flex: 1;
+    }
+  }
+
+  /* Mobile Responsive (1 Column Stack) */
+  @media (max-width: 640px) {
+    section#how-it-works {
+      padding: 45px 16px;
+    }
+    .hiw-header h2 {
+      font-size: 26px;
+    }
+    .hiw-header p {
+      font-size: 14.5px;
+    }
+    .hiw-steps-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+    }
+    .hiw-img-wrap {
+      width: 118px;
+      height: 118px;
+    }
+    .hiw-checklist-box {
+      padding: 20px 18px;
+    }
+    .hiw-check-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+    .hiw-checklist-right {
+      flex-direction: column;
+    }
+  }
+</style>
+
+<section id="how-it-works">
+  <div class="hiw-container">
+
+    <!-- Header -->
+    <div class="hiw-header">
+      <div class="hiw-top-pill">4-Step Onboarding Process</div>
+      <h2>How It Works: Your Investment Journey with WealthVridhi</h2>
+      <p>A seamless, disciplined 4-step path from first consultation to wealth creation.</p>
+    </div>
+
+    <!-- 4 Steps -->
+    <div class="hiw-steps-grid">
+
+      <!-- Step 1 -->
+      <div class="hiw-step-card">
+        <div class="hiw-img-wrap">
+          <img src="consultation.png" alt="Free Goal Consultation">
+        </div>
+        <h3>1. Free Goal Consultation</h3>
+        <p>Share your life goals, risk appetite, and timelines over a call or WhatsApp. No consultation fees.</p>
+        <span class="hiw-badge hiw-badge-blue">🕒 15-Min Call / Chat</span>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="hiw-step-card">
+        <div class="hiw-img-wrap">
+          <img src="roadmap.png" alt="Tailored Wealth Roadmap">
+        </div>
+        <h3>2. Tailored Wealth Roadmap</h3>
+        <p>Receive a personalized asset allocation plan selecting suitable SIPs, ELSS, and insurance.</p>
+        <span class="hiw-badge hiw-badge-green">✓ Custom Goal Plan</span>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="hiw-step-card">
+        <div class="hiw-img-wrap">
+          <img src="kyc.png" alt="5-Minute Paperless KYC">
+        </div>
+        <h3>3. 5-Minute Paperless KYC</h3>
+        <p>Complete your PAN-Aadhaar-Bank verification digitally. 100% paperless, secure online setup.</p>
+        <span class="hiw-badge hiw-badge-blue">✓ Instant &amp; Secure</span>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="hiw-step-card">
+        <div class="hiw-img-wrap">
+          <img src="tracking.png" alt="Track & Grow Seamlessly">
+        </div>
+        <h3>4. Track &amp; Grow Seamlessly</h3>
+        <p>Invest with one click. Monitor your mutual funds 24/7 via the client portal with periodic reviews.</p>
+        <span class="hiw-badge hiw-badge-green">✓ Live Portfolio Tracking</span>
+      </div>
+
+    </div>
+
+    <!-- Paperless KYC Checklist + Action Buttons -->
+    <div class="hiw-checklist-box">
+      <div class="hiw-checklist-left">
+        <h4>Paperless KYC &amp; Account Opening Checklist</h4>
+        <div class="hiw-check-grid">
+          <div class="hiw-check-item">
+            <div class="hiw-check-icon">✓</div>
+            <div class="hiw-check-text">
+              <strong>Documents Needed:</strong>
+              <span>PAN Card, Aadhaar (linked to mobile), Bank Account.</span>
+            </div>
+          </div>
+          <div class="hiw-check-item">
+            <div class="hiw-check-icon">✓</div>
+            <div class="hiw-check-text">
+              <strong>Zero Upfront Fees:</strong>
+              <span>Direct digital setup, transparent regular plan trail commission.</span>
+            </div>
+          </div>
+          <div class="hiw-check-item">
+            <div class="hiw-check-icon">✓</div>
+            <div class="hiw-check-text">
+              <strong>Track Anywhere:</strong>
+              <span>Mobile-friendly client portal &amp; SEBI-regulated AMC execution.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hiw-checklist-right">
+        <a href="https://wa.me/917079946867?text=Hi%20Rohit%20Sir,%20I%20want%20to%20start%20my%20free%20goal%20consultation." target="_blank" rel="noopener noreferrer" class="hiw-btn hiw-btn-wa">
+          Start Free Consultation on WhatsApp &rarr;
+        </a>
+        <a href="https://www.cvlkra.com/" target="_blank" rel="noopener noreferrer" class="hiw-btn hiw-btn-kyc">
+          Check KYC Status 🔍
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
 
     <!-- ========================================== -->
 <!-- KNOWLEDGE CENTER & INSIGHTS (PAGE 5 - FULL FAQ WORKING) -->
@@ -2005,7 +2412,7 @@ nav a:hover { color: var(--secondary-blue); }
           <div class="info-icon">✉️</div>
           <div class="info-text">
             <h4>Email Us</h4>
-            <a href="mailto:wealthvridhi@gmail.com" class="email-link">wealthvridhi@gmail.com</a>
+            <a href="mailto:info.wealthvridhi@gmail.com" class="email-link">info.wealthvridhi@gmail.com</a>
           </div>
         </div>
         
@@ -2321,7 +2728,7 @@ nav a:hover { color: var(--secondary-blue); }
           <ul>
             <li class="wv-contact-highlight">Rohit Lal</li>
             <li>Chapra, Bihar</li>
-            <li><a href="mailto:wealthvridhi@gmail.com">wealthvridhi@gmail.com</a></li>
+            <li><a href="mailto:info.wealthvridhi@gmail.com" class="wv-contact-highlight">info.wealthvridhi@gmail.com</a></li>
             <li><a href="tel:+917079946867" class="wv-contact-highlight">+91 7079946867</a></li>
           </ul>
         </div>
@@ -2473,239 +2880,6 @@ nav a:hover { color: var(--secondary-blue); }
   })();
 </script>
 
-<!-- ===== WealthVridhi Launch Countdown Popup (Start) ===== -->
-<style>
-  #wv-launch-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 999999;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    background: radial-gradient(circle at top right, #123c33 0%, #071b1a 55%, #040d12 100%);
-    color: #f8fafc;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    overflow-y: auto;
-    box-sizing: border-box;
-  }
-  #wv-launch-overlay * {
-    box-sizing: border-box;
-  }
-  .wv-launch-card {
-    width: 100%;
-    max-width: 520px;
-    padding: 36px 26px;
-    border-radius: 22px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    text-align: center;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-  }
-  .wv-launch-icon {
-    width: 64px;
-    height: 64px;
-    margin: 0 auto 16px;
-    padding: 0;
-    border-radius: 18px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(135deg, #10b981, #059669);
-    box-shadow: 0 10px 26px rgba(16, 185, 129, 0.35);
-  }
-  .wv-launch-badge {
-    display: inline-block;
-    padding: 6px 14px;
-    margin: 0 0 14px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: #6ee7b7;
-    background: rgba(16, 185, 129, 0.15);
-    border: 1px solid rgba(110, 231, 183, 0.3);
-  }
-  .wv-launch-title {
-    margin: 0 0 10px;
-    padding: 0;
-    font-size: clamp(28px, 6vw, 40px);
-    font-weight: 800;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-    color: #ffffff;
-  }
-  .wv-launch-title span {
-    color: #34d399;
-  }
-  .wv-launch-sub {
-    margin: 0 0 26px;
-    padding: 0;
-    font-size: 15px;
-    line-height: 1.55;
-    color: #cbd5e1;
-  }
-  .wv-launch-timer {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-    margin: 0 0 28px;
-    padding: 0;
-  }
-  .wv-launch-box {
-    margin: 0;
-    padding: 14px 6px;
-    border-radius: 14px;
-    background: rgba(15, 23, 42, 0.55);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-  }
-  .wv-launch-num {
-    font-size: clamp(22px, 5.5vw, 30px);
-    font-weight: 800;
-    color: #ffffff;
-    line-height: 1.1;
-    font-variant-numeric: tabular-nums;
-  }
-  .wv-launch-label {
-    margin: 4px 0 0;
-    padding: 0;
-    font-size: 11px;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: #94a3b8;
-  }
-  .wv-launch-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    width: 100%;
-    margin: 0;
-    padding: 14px 20px;
-    border-radius: 12px;
-    background: #25d366;
-    color: #052e16 !important;
-    text-decoration: none !important;
-    font-size: 15px;
-    font-weight: 700;
-    transition: transform 0.15s ease, opacity 0.15s ease;
-  }
-  .wv-launch-btn:hover {
-    opacity: 0.94;
-    transform: translateY(-1px);
-  }
-  .wv-launch-meta {
-    margin: 22px 0 0;
-    padding: 16px 0 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    font-size: 13px;
-    color: #e2e8f0;
-    line-height: 1.5;
-  }
-  .wv-launch-note {
-    margin: 6px 0 0;
-    padding: 0;
-    font-size: 11px;
-    color: #94a3b8;
-    line-height: 1.4;
-  }
-</style>
 
-<div id="wv-launch-overlay" role="dialog" aria-modal="true" aria-labelledby="wv-launch-heading" style="display:none;">
-  <div class="wv-launch-card">
-    <div class="wv-launch-icon" aria-hidden="true">
-      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M3 17l6-6 4 4 8-8"></path>
-        <path d="M14 7h7v7"></path>
-      </svg>
-    </div>
-    <div class="wv-launch-badge">Launching Soon &bull; 25 Dec 2026</div>
-    <h1 class="wv-launch-title" id="wv-launch-heading">Wealth<span>Vridhi</span></h1>
-    <p class="wv-launch-sub">
-      Mutual Funds, SIP, Fixed Deposits &amp; Insurance &mdash; thoughtfully guided for your financial journey.
-    </p>
-
-    <div class="wv-launch-timer" aria-label="Launch countdown">
-      <div class="wv-launch-box">
-        <div class="wv-launch-num" id="wv-days">00</div>
-        <div class="wv-launch-label">Days</div>
-      </div>
-      <div class="wv-launch-box">
-        <div class="wv-launch-num" id="wv-hours">00</div>
-        <div class="wv-launch-label">Hours</div>
-      </div>
-      <div class="wv-launch-box">
-        <div class="wv-launch-num" id="wv-mins">00</div>
-        <div class="wv-launch-label">Mins</div>
-      </div>
-      <div class="wv-launch-box">
-        <div class="wv-launch-num" id="wv-secs">00</div>
-        <div class="wv-launch-label">Secs</div>
-      </div>
-    </div>
-
-    <a class="wv-launch-btn" href="https://wa.me/917079946867?text=Hi%20Rohit%20ji%2C%20I%20would%20like%20to%20know%20more%20about%20WealthVridhi." target="_blank" rel="noopener noreferrer">
-      Chat on WhatsApp (7079946867)
-    </a>
-
-    <div class="wv-launch-meta">
-      <strong>Rohit Lal</strong> &bull; AMFI-Registered Mutual Fund Distributor (ARN-342662)
-      <div class="wv-launch-note">
-        Mutual Fund investments are subject to market risks, read all scheme related documents carefully.
-      </div>
-    </div>
-  </div>
-</div>
-
-<script>
-  (function () {
-    var launchTime = new Date("2026-12-25T00:00:00+05:30").getTime();
-    var params = new URLSearchParams(window.location.search);
-    var isPreview = params.get("preview") === "1";
-    var overlay = document.getElementById("wv-launch-overlay");
-    if (!overlay || isPreview || Date.now() >= launchTime) {
-      return;
-    }
-
-    var prevHtmlOverflow = document.documentElement.style.overflow;
-    var prevBodyOverflow = document.body.style.overflow;
-    document.documentElement.style.overflow = "hidden";
-    document.body.style.overflow = "hidden";
-    overlay.style.display = "flex";
-
-    var dEl = document.getElementById("wv-days");
-    var hEl = document.getElementById("wv-hours");
-    var mEl = document.getElementById("wv-mins");
-    var sEl = document.getElementById("wv-secs");
-
-    function pad(n) {
-      return n < 10 ? "0" + n : String(n);
-    }
-
-    var timerId;
-    function updateCountdown() {
-      var diff = launchTime - Date.now();
-      if (diff <= 0) {
-        if (timerId) clearInterval(timerId);
-        overlay.remove();
-        document.documentElement.style.overflow = prevHtmlOverflow;
-        document.body.style.overflow = prevBodyOverflow;
-        return;
-      }
-      var totalSec = Math.floor(diff / 1000);
-      dEl.textContent = pad(Math.floor(totalSec / 86400));
-      hEl.textContent = pad(Math.floor((totalSec % 86400) / 3600));
-      mEl.textContent = pad(Math.floor((totalSec % 3600) / 60));
-      sEl.textContent = pad(totalSec % 60);
-    }
-
-    updateCountdown();
-    timerId = setInterval(updateCountdown, 1000);
-  })();
-</script>
-<!-- ===== WealthVridhi Launch Countdown Popup (End) ===== -->
 </body>
 </html>
