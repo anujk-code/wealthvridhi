@@ -1911,9 +1911,10 @@ nav a:hover { color: var(--secondary-blue); }
         <a href="https://wa.me/917079946867?text=Hi%20Rohit%20Sir,%20I%20want%20to%20start%20my%20free%20goal%20consultation." target="_blank" rel="noopener noreferrer" class="hiw-btn hiw-btn-wa">
           Start Free Consultation on WhatsApp &rarr;
         </a>
-        <a href="https://www.cvlkra.com/" target="_blank" rel="noopener noreferrer" class="hiw-btn hiw-btn-kyc">
-          Check KYC Status 🔍
-        </a>
+        <button type="button" class="hiw-btn hiw-btn-kyc" onclick="openKycModal()">
+  Check KYC Status 🔍
+        </button>
+          
       </div>
     </div>
 
@@ -2879,6 +2880,302 @@ nav a:hover { color: var(--secondary-blue); }
     updateWhatsAppBtn();
   })();
 </script>
+<!-- ============================================================ -->
+<!-- IN-SITE KYC CHECK HELPER POPUP MODAL                         -->
+<!-- ============================================================ -->
+<style>
+  .kyc-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 37, 64, 0.72);
+    backdrop-filter: blur(4px);
+    z-index: 99999;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  .kyc-modal-overlay.show {
+    display: flex;
+  }
+  .kyc-modal-box {
+    background: #ffffff;
+    width: 100%;
+    max-width: 440px;
+    border-radius: 16px;
+    padding: 26px 24px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    position: relative;
+    animation: kycPopIn 0.25s ease;
+    box-sizing: border-box;
+  }
+  .kyc-modal-box * {
+    box-sizing: border-box;
+  }
+  @keyframes kycPopIn {
+    from { opacity: 0; transform: scale(0.94); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .kyc-close-btn {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    background: #f1f5f9;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 18px;
+    color: #334155;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s;
+  }
+  .kyc-close-btn:hover {
+    background: #e2e8f0;
+    color: #0a2540;
+  }
+  .kyc-modal-title {
+    font-size: 21px;
+    color: #0a2540;
+    font-weight: 800;
+    margin: 0 0 6px 0;
+    padding-right: 30px;
+  }
+  .kyc-modal-sub {
+    font-size: 13.5px;
+    color: #475569;
+    margin: 0 0 18px 0;
+    line-height: 1.45;
+  }
+  .kyc-input-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #0a2540;
+    margin-bottom: 6px;
+  }
+  .kyc-pan-input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #0f172a;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .kyc-pan-input:focus {
+    border-color: #0070f3;
+  }
+  .kyc-pan-input.valid {
+    border-color: #10b981;
+    background: #f0fdf4;
+  }
+  .kyc-pan-input.invalid {
+    border-color: #ef4444;
+    background: #fef2f2;
+  }
+  .kyc-status-msg {
+    font-size: 12.5px;
+    font-weight: 600;
+    margin: 7px 0 16px 0;
+    min-height: 18px;
+  }
+  .kyc-status-msg.ok { color: #059669; }
+  .kyc-status-msg.err { color: #dc2626; }
+  .kyc-status-msg.info { color: #0369a1; }
+
+  .kyc-copy-btn {
+    width: 100%;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 10px;
+    background: #0070f3;
+    color: #ffffff;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+    margin-bottom: 16px;
+  }
+  .kyc-copy-btn:hover {
+    background: #0058c4;
+  }
+
+  .kyc-links-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0 0 10px 0;
+  }
+  .kyc-kra-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .kyc-kra-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 10px 6px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #0a2540;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.2s;
+  }
+  .kyc-kra-btn:hover {
+    background: #e0f2fe;
+    border-color: #0070f3;
+    color: #0070f3;
+  }
+  .kyc-tip {
+    font-size: 12px;
+    color: #64748b;
+    text-align: center;
+    margin: 0 0 18px 0;
+  }
+  .kyc-wa-box {
+    border-top: 1px solid #e2e8f0;
+    padding-top: 14px;
+    text-align: center;
+  }
+  .kyc-wa-box p {
+    font-size: 13px;
+    color: #475569;
+    margin: 0 0 10px 0;
+    font-weight: 600;
+  }
+  .kyc-wa-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: #22c55e;
+    color: #ffffff;
+    font-size: 14.5px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.2s;
+  }
+  .kyc-wa-btn:hover {
+    background: #16a34a;
+  }
+</style>
+
+<div class="kyc-modal-overlay" id="kycModal" onclick="if(event.target === this) closeKycModal();">
+  <div class="kyc-modal-box">
+    <button type="button" class="kyc-close-btn" onclick="closeKycModal()" aria-label="Close">&times;</button>
+    <h3 class="kyc-modal-title">Check Your KYC Status</h3>
+    <p class="kyc-modal-sub">Apna 10-digit PAN dalein, automatically copy hoga aur official KRA portal par paste karke status dekhein.</p>
+
+    <label class="kyc-input-label" for="kycPanInput">Enter 10-Digit PAN Number</label>
+    <input type="text" id="kycPanInput" class="kyc-pan-input" maxlength="10" placeholder="ABCDE1234F" oninput="validateKycPan()">
+    <div id="kycStatusMsg" class="kyc-status-msg info">Format: 5 letters, 4 numbers, 1 letter</div>
+
+    <button type="button" class="kyc-copy-btn" onclick="copyPanOnly()">📋 Copy PAN Number</button>
+
+    <div class="kyc-links-title">Open Official KRA Portal (Auto-Copy PAN)</div>
+    <div class="kyc-kra-grid">
+      <a href="https://www.cvlkra.com/" target="_blank" rel="noopener noreferrer" class="kyc-kra-btn" onclick="copyPanSilently()">CVL KRA ↗</a>
+      <a href="https://www.camskra.com/" target="_blank" rel="noopener noreferrer" class="kyc-kra-btn" onclick="copyPanSilently()">CAMS KRA ↗</a>
+      <a href="https://kra.ndml.in/kra-web/jsps/pos/KYCClientInquiry_NEW.jsp" target="_blank" rel="noopener noreferrer" class="kyc-kra-btn" onclick="copyPanSilently()">NDML KRA ↗</a>
+    </div>
+    <p class="kyc-tip">Pata nahi kaunsa KRA hai? Pehle <strong>CVL KRA</strong> check karein.</p>
+
+    <div class="kyc-wa-box">
+      <p>Stuck ya KYC Pending / On-Hold dikha raha hai?</p>
+      <a id="kycWaLink" href="https://wa.me/917079946867?text=Hi%20Rohit%20Sir,%20I%20need%20help%20checking%20my%20KYC%20status." target="_blank" rel="noopener noreferrer" class="kyc-wa-btn">
+        💬 Ask Rohit on WhatsApp
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  function openKycModal() {
+    document.getElementById('kycModal').classList.add('show');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => document.getElementById('kycPanInput').focus(), 100);
+  }
+
+  function closeKycModal() {
+    document.getElementById('kycModal').classList.remove('show');
+    document.body.style.overflow = '';
+  }
+
+  function validateKycPan() {
+    const input = document.getElementById('kycPanInput');
+    const msg = document.getElementById('kycStatusMsg');
+    const waLink = document.getElementById('kycWaLink');
+    const val = input.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    input.value = val;
+
+    const panRegex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}$/;
+    if (val.length === 0) {
+      input.className = 'kyc-pan-input';
+      msg.className = 'kyc-status-msg info';
+      msg.innerText = 'Format: 5 letters, 4 numbers, 1 letter';
+      waLink.href = 'https://wa.me/917079946867?text=Hi%20Rohit%20Sir,%20I%20need%20help%20checking%20my%20KYC%20status.';
+    } else if (panRegex.test(val)) {
+      input.className = 'kyc-pan-input valid';
+      msg.className = 'kyc-status-msg ok';
+      msg.innerText = '✓ Valid PAN Format! Ab KRA link par click karein.';
+      waLink.href = 'https://wa.me/917079946867?text=' + encodeURIComponent('Hi Rohit Sir, please help me check my KYC status for PAN: ' + val);
+    } else {
+      input.className = 'kyc-pan-input invalid';
+      msg.className = 'kyc-status-msg err';
+      msg.innerText = 'Sahi 10-digit PAN dalein (e.g. ABCDE1234F)';
+    }
+  }
+
+  function copyPanOnly() {
+    const val = document.getElementById('kycPanInput').value.trim();
+    const msg = document.getElementById('kycStatusMsg');
+    if (!val) {
+      msg.className = 'kyc-status-msg err';
+      msg.innerText = 'Pehle apna PAN number enter karein.';
+      return;
+    }
+    navigator.clipboard.writeText(val).then(() => {
+      msg.className = 'kyc-status-msg ok';
+      msg.innerText = '✓ PAN "' + val + '" copy ho gaya! Ab KRA site par Paste karein.';
+    }).catch(() => {
+      msg.className = 'kyc-status-msg info';
+      msg.innerText = 'PAN select karke manually copy karein: ' + val;
+    });
+  }
+
+  function copyPanSilently() {
+    const val = document.getElementById('kycPanInput').value.trim();
+    if (val && navigator.clipboard) {
+      navigator.clipboard.writeText(val).catch(() => {});
+    }
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeKycModal();
+  });
+</script>
+<!-- ============================================================ -->
 
 
 </body>
