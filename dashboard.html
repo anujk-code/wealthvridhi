@@ -3,22 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WealthVriddhi Dashboard</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/jpeg" href="https://wealthvridhi.in/logo1.jpg">
+    <link rel="apple-touch-icon" href="https://wealthvridhi.in/logo1.jpg">
+    <title>WealthVridhi Dashboard</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body class="bg-gray-100 font-sans">
 
     <!-- Top Navbar -->
-    <nav class="bg-blue-700 text-white p-4 shadow-md flex justify-between items-center">
+    <nav class="bg-blue-700 text-white p-4 shadow-md flex flex-wrap justify-between items-center gap-3">
         <div>
-            <h1 class="text-xl font-bold">WealthVriddhi Dashboard</h1>
+            <h1 class="text-xl font-bold">WealthVridhi Dashboard</h1>
             <p class="text-xs text-blue-200">ARN-342662 | AMFI Registered Mutual Fund Distributor</p>
         </div>
         <div class="flex items-center space-x-3">
             <!-- WhatsApp Contact Advisor Button (Apna 10-digit number 91 ke sath daalein) -->
             <a href="https://wa.me/917079946867?text=Hello%20Rohit%20ji,%20mujhe%20apne%20Mutual%20Fund%20portfolio%20ke%20baare%20mein%20baat%20karni%20hai." 
-               target="_blank" 
+               target="_blank" rel="noopener noreferrer"
                class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded text-sm font-semibold flex items-center shadow">
                 <span>💬 Contact Advisor</span>
             </a>
@@ -28,7 +31,7 @@
 
     <div class="max-w-6xl mx-auto p-6">
         <!-- Welcome / Status -->
-        <div class="mb-6 flex justify-between items-center">
+        <div class="mb-6 flex flex-wrap justify-between items-center gap-2">
             <h2 id="welcomeText" class="text-2xl font-bold text-gray-800">Loading your portfolio...</h2>
             <span id="userPanBadge" class="bg-blue-100 text-blue-800 px-3 py-1 rounded font-mono font-semibold text-sm"></span>
         </div>
@@ -45,7 +48,7 @@
             </div>
             <div class="bg-white p-6 rounded-xl shadow border-l-4 border-purple-600">
                 <p class="text-gray-500 text-sm font-semibold">Overall Profit / Loss</p>
-                <div class="flex items-baseline space-x-2 mt-2">
+                <div class="flex flex-wrap items-baseline gap-2 mt-2">
                     <h3 id="totalProfit" class="text-3xl font-bold text-gray-800">₹0</h3>
                     <span id="profitPercentBadge" class="text-sm font-bold px-2 py-0.5 rounded hidden">0%</span>
                 </div>
@@ -78,10 +81,20 @@
         </div>
     </div>
 
+    <footer class="max-w-6xl mx-auto px-6 pb-8 text-center text-xs text-gray-500">
+        Mutual fund investments are subject to market risks. Please read all scheme related documents carefully before investing. Values shown reflect the latest synced RTA reports.
+    </footer>
+
     <script>
         const SUPABASE_URL = 'https://rlllspfhssonpfbqhkbu.supabase.co';
         const SUPABASE_ANON_KEY = 'sb_publishable_UO0if8aY29MU98v7EOSMzg_QJSK4JZL';
         const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        function escapeHtml(str) {
+            return String(str ?? '').replace(/[&<>"']/g, (ch) => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[ch]));
+        }
 
         async function loadDashboard() {
             const { data: { session } } = await supabaseClient.auth.getSession();
@@ -137,8 +150,8 @@
 
                 tableHTML += `
                     <tr class="border-b hover:bg-gray-50">
-                        <td class="p-4 font-medium text-gray-800">${item.scheme_name || 'N/A'}</td>
-                        <td class="p-4 text-gray-500">${item.folio_number || 'N/A'}</td>
+                        <td class="p-4 font-medium text-gray-800">${escapeHtml(item.scheme_name || 'N/A')}</td>
+                        <td class="p-4 text-gray-500">${escapeHtml(item.folio_number || 'N/A')}</td>
                         <td class="p-4 text-gray-600">${units > 0 ? units.toFixed(3) : '-'}</td>
                         <td class="p-4 text-gray-600">${nav > 0 ? '₹' + nav.toFixed(2) : '-'}</td>
                         <td class="p-4 font-medium">₹${inv.toLocaleString('en-IN')}</td>

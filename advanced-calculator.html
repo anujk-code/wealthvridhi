@@ -3,7 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WEALTHVRIDHI - Advanced Calculator</title>
+    <meta name="description" content="Calculate SIP and Lumpsum mutual fund returns, wealth gain, and estimated maturity value online with WealthVridhi (ARN-342662), Chapra, Bihar.">
+    <link rel="canonical" href="https://wealthvridhi.in/advanced-calculator.html">
+    <link rel="icon" type="image/jpeg" href="https://wealthvridhi.in/logo1.jpg">
+    <link rel="apple-touch-icon" href="https://wealthvridhi.in/logo1.jpg">
+    <meta property="og:title" content="SIP &amp; Lumpsum Calculator - WealthVridhi">
+    <meta property="og:description" content="Free online SIP and Lumpsum mutual fund return calculator by WealthVridhi (ARN-342662), Chapra, Bihar.">
+    <meta property="og:url" content="https://wealthvridhi.in/advanced-calculator.html">
+    <meta property="og:type" content="website">
+    <title>SIP &amp; Lumpsum Calculator - WealthVridhi | Chapra</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     
     <style>
@@ -127,6 +135,8 @@
             .calc-body { flex-direction: column; } 
             .calculator-container { padding: 20px; margin: 10px; } 
             .breakdown-horizontal { flex-direction: column; gap: 15px;}
+            .tabs { width: 100%; }
+            .tab-btn { flex: 1; padding: 12px 16px; }
         }
     </style>
 </head>
@@ -134,25 +144,31 @@
 
     <div class="calculator-container">
         
-        <!-- Logo -->
-        <div class="brand-logo">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 3v18h18"/>
-                <path d="M18 9l-5 5-4-4-5 5"/>
-                <circle cx="18" cy="9" r="2" fill="#34d399" stroke="none"/>
-                <circle cx="13" cy="14" r="2" fill="#34d399" stroke="none"/>
-                <circle cx="9" cy="10" r="2" fill="#34d399" stroke="none"/>
-            </svg>
-            <span><span class="text-Wealth">WEALTH</span><span class="text-Vridhi">VRIDHI</span>
+        <!-- Logo & Back to Home -->
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 25px;">
+            <a href="index.html" class="brand-logo" style="margin-bottom: 0; text-decoration: none;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 3v18h18"/>
+                    <path d="M18 9l-5 5-4-4-5 5"/>
+                    <circle cx="18" cy="9" r="2" fill="#34d399" stroke="none"/>
+                    <circle cx="13" cy="14" r="2" fill="#34d399" stroke="none"/>
+                    <circle cx="9" cy="10" r="2" fill="#34d399" stroke="none"/>
+                </svg>
+                <span><span class="text-Wealth">WEALTH</span><span class="text-Vridhi">VRIDHI</span></span>
+            </a>
+            <a href="index.html" style="color: #93c5fd; font-size: 14px; font-weight: 600; text-decoration: none;">&larr; Back to Home</a>
         </div>
 
         <div class="calc-header">
             <h2>SIP & Lumpsum Calculator</h2>
         </div>
 
-        <div class="tabs">
-            <button class="tab-btn active" id="tabSIP">SIP</button>
-            <button class="tab-btn" id="tabLump">Lumpsum</button>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 25px;">
+            <div class="tabs" style="margin-bottom: 0;">
+                <button class="tab-btn active" id="tabSIP">SIP</button>
+                <button class="tab-btn" id="tabLump">Lumpsum</button>
+            </div>
+            <a href="index.html#calculator" style="color: #34d399; font-size: 13px; font-weight: 600; text-decoration: none;">Need Step-Up SIP or SWP Calculator? &rarr;</a>
         </div>
 
         <div class="calc-body">
@@ -290,19 +306,26 @@
                 let invested = 0;
                 let maturity = 0;
 
+                if (R < 0) R = 0;
+                if (N < 0) N = 0;
+
                 if(isSIPActive) {
-                    let P = parseFloat(sipAmount.value) || 0;
+                    let P = Math.max(0, parseFloat(sipAmount.value) || 0);
+                    let months = N * 12;
+                    invested = P * months;
                     if(P > 0 && R > 0 && N > 0) {
-                        let i = R / 12 / 100; 
-                        let months = N * 12;  
-                        invested = P * months;
+                        let i = R / 12 / 100;
                         maturity = P * ((Math.pow(1 + i, months) - 1) / i) * (1 + i);
+                    } else {
+                        maturity = invested;
                     }
                 } else {
-                    let P = parseFloat(lumpAmount.value) || 0;
+                    let P = Math.max(0, parseFloat(lumpAmount.value) || 0);
+                    invested = P;
                     if(P > 0 && R > 0 && N > 0) {
-                        invested = P;
                         maturity = P * Math.pow(1 + (R / 100), N);
+                    } else {
+                        maturity = invested;
                     }
                 }
 
@@ -344,12 +367,12 @@
                             datasets: [{
                                 data: [invested, gained],
                                 backgroundColor: [color1, color2],
-                                borderWidth: 0,
-                                cutout: '75%'
+                                borderWidth: 0
                             }]
                         },
                         options: { 
                             responsive: true, 
+                            cutout: '75%',
                             plugins: { legend: { display: false } } 
                         }
                     });

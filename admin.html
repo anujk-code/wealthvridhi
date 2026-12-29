@@ -3,7 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Panel - WealthVriddhi</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/jpeg" href="https://wealthvridhi.in/logo1.jpg">
+    <link rel="apple-touch-icon" href="https://wealthvridhi.in/logo1.jpg">
+    <title>Admin Panel - WealthVridhi</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -12,7 +15,7 @@
 
     <!-- Admin Login Section -->
     <div id="adminLoginBox" class="max-w-md mx-auto bg-white p-8 rounded-lg shadow-md border border-gray-200 mt-10">
-        <h1 class="text-2xl font-bold text-blue-700 text-center mb-2">WealthVriddhi Admin</h1>
+        <h1 class="text-2xl font-bold text-blue-700 text-center mb-2">WealthVridhi Admin</h1>
         <p class="text-sm text-gray-500 text-center mb-6">RLS Protected Data Sync Panel</p>
 
         <form id="adminLoginForm" class="space-y-4">
@@ -119,11 +122,27 @@
             document.getElementById('adminPassword').value = '';
         });
 
+        function escapeHtml(str) {
+            return String(str ?? '').replace(/[&<>"']/g, (ch) => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[ch]));
+        }
+
+        function makePortfolioKey(folio, scheme) {
+            const cleanFolio = String(folio || '').trim().toUpperCase();
+            const cleanScheme = String(scheme || '').trim().toUpperCase().replace(/[^A-Z0-9]+/g, '');
+            return `${cleanFolio}__${cleanScheme}`;
+        }
+
+        function parseNumeric(val) {
+            return parseFloat(String(val ?? '').replace(/,/g, '').trim()) || 0;
+        }
+
         function logStatus(msg, isError = false) {
             const logBox = document.getElementById('logArea');
             const logText = document.getElementById('logText');
             const color = isError ? 'text-red-400' : 'text-green-400';
-            logText.innerHTML += `<div class="${color} mt-1">>> ${msg}</div>`;
+            logText.innerHTML += `<div class="${color} mt-1">>> ${escapeHtml(msg)}</div>`;
             logBox.scrollTop = logBox.scrollHeight;
         }
 
@@ -174,40 +193,49 @@
             statusBadge.className = "px-4 py-2 rounded-full font-bold text-sm bg-blue-100 text-blue-700";
 
             try {
-                // 1. WBR2 Processing (Accounts Creation + Folio Mapping)
+                // 1. WBR2 Processing (Accounts Creation + Folio+Scheme Mapping)
+                logStatus('--- Naya Sync Shuru ---');
                 logStatus('WBR2 file read ho rahi hai (Accounts + Invested Amount)...');
                 const wbr2Data = await readExcelFile(wbr2Input.files[0]);
                 let processedPANs = [];
                 let folioMap = {};
+                let skippedRejected = 0;
 
                 for (let row of wbr2Data) {
                     let pan = findColumnValue(row, ['PAN', 'PAN_NO', 'PAN NO', 'PAN1', 'INV_PAN']).toUpperCase();
                     let name = findColumnValue(row, ['INV_NAME', 'INVNAME', 'INVESTOR NAME', 'INVESTOR_NAME', 'NAME', 'CLIENT_NAME']);
                     let folio = findColumnValue(row, ['FOLIO_NO', 'FOLIO', 'FOLIO NUMBER']);
-                    let scheme = findColumnValue(row, ['SCHEME', 'SCHEME_NAME', 'SCHEME NAME']);
-                    let amount = parseFloat(findColumnValue(row, ['AMOUNT', 'INV_AMOUNT', 'COST'])) || 0;
-                    let trxnType = findColumnValue(row, ['TRXNTYPE', 'TRXN_TYPE']).toUpperCase();
-                    let trxnNature = findColumnValue(row, ['TRXN_NATURE', 'NATURE']).toUpperCase();
+                    let scheme = findColumnValue(row, ['SCHEME_NAME', 'SCHEME NAME', 'FUND DESCRIPTION', 'SCHEME']);
+                    let amount = parseNumeric(findColumnValue(row, ['AMOUNT', 'INV_AMOUNT', 'COST']));
+                    let trxnType = findColumnValue(row, ['TRXNTYPE', 'TRXN_TYPE', 'TRANSACTION TYPE']).toUpperCase();
+                    let trxnNature = findColumnValue(row, ['TRXN_NATURE', 'NATURE', 'TRANSACTION DESCRIPTION']).toUpperCase();
+                    let trxnHead = findColumnValue(row, ['TRANSACTION HEAD']).toUpperCase();
 
                     if (folio && pan) {
-                        if (!folioMap[folio]) {
-                            folioMap[folio] = {
+                        const key = makePortfolioKey(folio, scheme);
+                        if (!folioMap[key]) {
+                            folioMap[key] = {
                                 pan: pan,
                                 clientName: name,
                                 schemeName: scheme,
                                 investedAmount: 0
                             };
                         }
-                        if (trxnType.startsWith('R') || trxnNature.includes('REDEMPTION') || trxnNature.includes('SWITCH OUT')) {
-                            folioMap[folio].investedAmount -= amount;
+                        const isRejected = trxnType === 'SIND' || trxnNature.includes('PRE-REJECTION') || trxnNature.includes('REJECTED');
+                        const isRedemption = (trxnType.startsWith('R') && !trxnType.startsWith('REINV')) || trxnHead === 'R' || trxnNature.includes('REDEMPTION') || trxnNature.includes('SWITCH OUT');
+                        if (isRejected) {
+                            skippedRejected++;
+                        } else if (isRedemption) {
+                            folioMap[key].investedAmount -= amount;
                         } else {
-                            folioMap[folio].investedAmount += amount;
+                            folioMap[key].investedAmount += amount;
                         }
                     }
 
                     if (pan && name && pan.length === 10 && !processedPANs.includes(pan)) {
                         processedPANs.push(pan);
 
+                        // Purane Supabase Auth accounts se match karne ke liye dummy domain unchanged rakha hai
                         let email = `${pan.toLowerCase()}@wealthvriddhi.com`;
                         let cleanName = name.replace(/^(MR\.|MRS\.|MS\.|SHRI|SMT)\s+/i, '').trim();
                         let firstName = cleanName.split(/\s+/)[0].replace(/[^a-zA-Z]/g, '');
@@ -225,6 +253,7 @@
                         await new Promise(r => setTimeout(r, 100));
                     }
                 }
+                if (skippedRejected > 0) logStatus(`Info: ${skippedRejected} pre-rejected/failed transaction row(s) skip ki gayi.`);
                 logStatus(`--- WBR2 Complete: ${processedPANs.length} unique PANs mile ---`);
 
                 // 2. WBR22 Processing (Syncing into 'portfolio_data' table)
@@ -242,17 +271,22 @@
                     for (let pRow of portfolioRows) {
                         let folio = findColumnValue(pRow, ['FOLIO', 'FOLIO_NO', 'FOLIO NUMBER']);
                         let clientName = findColumnValue(pRow, ['INV_NAME', 'INVESTOR NAME', 'NAME']);
-                        let scheme = findColumnValue(pRow, ['SCHEME_NAME', 'SCHEME', 'SCHEME NAME']);
-                        let curValue = parseFloat(findColumnValue(pRow, ['CLOSING_ASSETS', 'CURVAL', 'CURRENT_VALUE', 'VALUE'])) || 0;
-                        let units = parseFloat(findColumnValue(pRow, ['UNITS', 'BALANCE_UNITS'])) || 0;
-                        let nav = parseFloat(findColumnValue(pRow, ['NAV', 'CUR_NAV', 'LATEST_NAV'])) || 0;
+                        let scheme = findColumnValue(pRow, ['SCHEME_NAME', 'SCHEME NAME', 'FUND DESCRIPTION', 'SCHEME']);
+                        let curValue = parseNumeric(findColumnValue(pRow, ['CLOSING_ASSETS', 'CURVAL', 'CURRENT_VALUE', 'VALUE']));
+                        let units = parseNumeric(findColumnValue(pRow, ['UNITS', 'BALANCE_UNITS']));
+                        let nav = parseNumeric(findColumnValue(pRow, ['NAV', 'CUR_NAV', 'LATEST_NAV']));
 
-                        let mappedData = folioMap[folio] || {};
-                        let pan = findColumnValue(pRow, ['PAN', 'PAN_NO', 'INV_PAN']) || mappedData.pan || "";
+                        const key = makePortfolioKey(folio, scheme);
+                        let mappedData = folioMap[key] || {};
+                        let pan = (findColumnValue(pRow, ['PAN', 'PAN_NO', 'PAN NO', 'PAN1', 'INV_PAN']) || mappedData.pan || "").toUpperCase();
                         let invAmount = mappedData.investedAmount !== undefined ? mappedData.investedAmount : 0;
 
-                        if (invAmount < 0 || curValue === 0) {
-                            invAmount = curValue === 0 ? 0 : invAmount;
+                        if (curValue === 0 || invAmount < 0) {
+                            invAmount = 0;
+                        }
+
+                        if (!pan && curValue > 0) {
+                            logStatus(`Warning: PAN nahi mila (${folio} | ${scheme}) — row skip hui.`, true);
                         }
 
                         if (pan && (curValue > 0 || invAmount > 0)) {

@@ -3,15 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WealthVriddhi - Login</title>
+    <meta name="description" content="Log in to your WealthVridhi client dashboard to track your mutual fund investments, SIPs, folios, and portfolio value. AMFI-Registered Distributor (ARN-342662), Chapra, Bihar.">
+    <link rel="canonical" href="https://wealthvridhi.in/login.html">
+    <link rel="icon" type="image/jpeg" href="https://wealthvridhi.in/logo1.jpg">
+    <link rel="apple-touch-icon" href="https://wealthvridhi.in/logo1.jpg">
+    <title>WealthVridhi - Client Login</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
-<body class="bg-gray-100 flex items-center justify-center h-screen font-sans">
+<body class="bg-gray-100 flex items-center justify-center min-h-screen px-4 font-sans">
 
     <div class="bg-white p-8 rounded-xl shadow-lg w-full max-w-md">
         <div class="text-center mb-8">
-            <h1 class="text-3xl font-extrabold text-blue-700">WealthVriddhi</h1>
+            <h1 class="text-3xl font-extrabold text-blue-700">WealthVridhi</h1>
             <p class="text-gray-500 mt-2">Login to your Investment Dashboard</p>
         </div>
 
@@ -33,6 +37,9 @@
             </button>
             <p id="errorMsg" class="text-red-500 text-sm text-center mt-4 hidden"></p>
         </form>
+        <div class="text-center mt-6 pt-4 border-t border-gray-100">
+            <a href="index.html" class="text-sm font-semibold text-blue-600 hover:underline">&larr; Back to WealthVridhi Home</a>
+        </div>
     </div>
 
     <script>
@@ -48,9 +55,10 @@
             const pan = document.getElementById('panInput').value.trim().toUpperCase();
             const password = document.getElementById('passwordInput').value;
             const errorMsg = document.getElementById('errorMsg');
+            errorMsg.classList.add('hidden');
 
-            // Dummy Email Trick (PAN ko email mein badalna)
-            const dummyEmail = pan + '@wealthvriddhi.com';
+            // Dummy Email Trick (purane Supabase accounts se match rakhne ke liye @wealthvriddhi.com unchanged rakha hai)
+            const dummyEmail = pan.toLowerCase() + '@wealthvriddhi.com';
 
             // Login check process
             const { data, error } = await supabaseClient.auth.signInWithPassword({
@@ -61,7 +69,6 @@
             if (error) {
                 // Agar password galat hoga ya account nahi bana hoga, toh turant screen par error dikhega
                 console.error("Login Error:", error);
-                alert("Login Failed: " + error.message);
                 errorMsg.innerText = "Error: " + error.message;
                 errorMsg.classList.remove('hidden');
             } else {
